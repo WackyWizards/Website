@@ -2,7 +2,7 @@ import { Suspense } from 'react';
 import { Geist, Geist_Mono } from 'next/font/google';
 import Analytics from '@/app/analytics';
 import CookieConsent from '@/app/components/cookieconsent';
-import Navbar from './components/navbar';
+import Header from './components/header';
 import Footer from './components/footer';
 import './globals.css';
 
@@ -24,7 +24,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-        <Navbar />
+        <Header />
         <Suspense fallback={null}>
           <Analytics />
         </Suspense>

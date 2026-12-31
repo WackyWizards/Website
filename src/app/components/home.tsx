@@ -1,212 +1,52 @@
-'use client';
-
-import { useEffect, useState } from 'react';
-//import Games from '@/app/components/games';
 import Team from '@/app/components/team';
+import LatestNews from '@/app/components/latest-news';
+import { Snowfall, WinterTheme, SeasonalGreeting } from '@/app/components/winter-theme';
 import { organization } from '@/constants';
-
-type BackgroundType = { type: 'image' | 'video'; src: string };
-const adjectives: string[] = [
-  'Innovative',
-  'Creative',
-  'Visionary',
-  'Inspiring',
-  'Awesome',
-  'Ambitious',
-  'Wacky',
-];
+import Image from 'next/image'
 
 export default function Home() {
-  const [backgroundIndex, setBackgroundIndex] = useState(0);
-  const [currentAdjective, setCurrentAdjective] = useState(adjectives[0]);
-  const [displayedText, setDisplayedText] = useState('');
-  const [isTyping, setIsTyping] = useState(true);
-  const [showCursor, setShowCursor] = useState(true);
-
-  const backgrounds: BackgroundType[] = [
-    { type: 'image', src: '/observation-1.png' },
-    { type: 'image', src: '/observation-2.jpg' },
-  ];
-
-  // Background rotation timer (every 10 seconds)
-  useEffect(() => {
-    const bgTimer = setInterval(() => {
-      setBackgroundIndex((prev) => (prev + 1) % backgrounds.length);
-    }, 10000);
-
-    return () => {
-      clearInterval(bgTimer);
-    };
-  }, [backgrounds.length]);
-
-  // Typewriter effect
-  useEffect(() => {
-    let typeTimer: ReturnType<typeof setTimeout> | null = null;
-    let eraseTimer: ReturnType<typeof setTimeout> | null = null;
-    let nextWordTimer: ReturnType<typeof setTimeout> | null = null;
-
-    const typeText = (text: string) => {
-      let i = 0;
-      setDisplayedText('');
-      setIsTyping(true);
-
-      const type = () => {
-        if (i < text.length) {
-          setDisplayedText(text.slice(0, i + 1));
-          i++;
-          typeTimer = setTimeout(type, 100);
-        } else {
-          setIsTyping(false);
-          eraseTimer = setTimeout(() => eraseText(text), 8000);
-        }
-      };
-      type();
-    };
-
-    const eraseText = (text: string) => {
-      let i = text.length;
-      setIsTyping(true);
-
-      const erase = () => {
-        if (i > 0) {
-          setDisplayedText(text.slice(0, i - 1));
-          i--;
-          typeTimer = setTimeout(erase, 50);
-        } else {
-          setIsTyping(false);
-          nextWordTimer = setTimeout(() => {
-            const nextIndex = (adjectives.indexOf(currentAdjective) + 1) % adjectives.length;
-            setCurrentAdjective(adjectives[nextIndex]);
-          }, 500);
-        }
-      };
-      erase();
-    };
-
-    typeText(currentAdjective);
-
-    return () => {
-      if (typeTimer) {
-        clearTimeout(typeTimer);
-      }
-      if (eraseTimer) {
-        clearTimeout(eraseTimer);
-      }
-      if (nextWordTimer) {
-        clearTimeout(nextWordTimer);
-      }
-    };
-  }, [currentAdjective]);
-
-  // Cursor blink effect
-  useEffect(() => {
-    const cursorTimer = setInterval(() => {
-      setShowCursor((prev) => !prev);
-    }, 500);
-
-    return () => clearInterval(cursorTimer);
-  }, []);
-
-  const [isAtTop, setIsAtTop] = useState(true);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsAtTop(window.scrollY === 0);
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    handleScroll(); // in case we load mid-scroll because users can't behave
-
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
   return (
-    <div className="relative h-full min-h-screen overflow-hidden">
-      {/* Background */}
-      <div className="fixed inset-0 z-[-2]">
-        {backgrounds.map((bg, idx) => (
-          <div
-            key={idx}
-            className={`absolute inset-0 transition-opacity duration-[2000ms] ease-in-out ${
-              idx === backgroundIndex ? 'opacity-100' : 'opacity-0'
-            }`}
-          >
-            {bg.type === 'image' ? (
-              <div
-                className="w-full h-full bg-cover bg-center"
-                style={{ backgroundImage: `url(${bg.src})` }}
-              />
-            ) : (
-              <video
-                className="w-full h-full object-cover"
-                src={bg.src}
-                autoPlay
-                loop
-                muted
-                playsInline
-              />
-            )}
-          </div>
-        ))}
+    <main className="min-h-screen bg-slate-950 text-white font-(family-name:--font-geist-sans)">
+      <Snowfall />
 
-        {/* Background tint */}
-        <div className="absolute inset-0 bg-black/40 z-10" />
-      </div>
+      <section
+        id="home"
+        className="relative min-h-screen px-6 flex flex-col items-center justify-center text-center border-b border-white/10"
+      >
+        <WinterTheme />
 
-      <div className="relative z-10 grid grid-rows-[auto_auto_auto_auto] font-[family-name:var(--font-geist-sans)]">
-        <section
-          id="home"
-          className="relative min-h-screen flex items-center justify-center px-4 py-8 sm:px-8 sm:py-20"
-        >
-          <main className="flex flex-col gap-6 items-center text-center max-w-4xl w-full">
-            <div className="flex gap-2 items-center flex-col">
-              <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold uppercase text-white">
-                {organization.name}
-              </h1>
-              <p className="text-lg sm:text-xl md:text-2xl lg:text-3xl text-gray-300">
-                Making{' '}
-                <span className="inline-block">
-                  {displayedText}
-                  <span
-                    className={`${
-                      showCursor || isTyping ? 'opacity-100' : 'opacity-0'
-                    } transition-opacity duration-100`}
-                  >
-                    |
-                  </span>
-                </span>{' '}
-                Video Games
-              </p>
-              <div className="flex gap-4 items-center justify-center">
-                {Array.from(organization.socialLinks.values()).map((link) => (
-                  <a
-                    key={link.name}
-                    href={link.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center justify-center transform hover:scale-105 transition-transform duration-200"
-                  >
-                    <link.icon className="w-9 h-9" />
-                  </a>
-                ))}
-              </div>
+        <div className="flex items-center justify-center">
+          <Image width={45} height={45} className="w-45 h-45 rounded-lg" src="/logo.png" alt="Organization Logo" unoptimized/>
+          <div className="text-left m-5">
+            <h1 className="relative text-5xl sm:text-7xl font-semibold tracking-tight">
+              {organization.name}
+            </h1>
+
+            <p className="relative text-xl text-slate-400 mt-4">We make software.</p>
+            <div className="relative">
+              <SeasonalGreeting />
             </div>
-          </main>
 
-          {/* Scroll indicator */}
-          <div
-            className={`absolute bottom-24 left-1/2 -translate-x-1/2 text-5xl text-white
-    hidden sm:block
-    ${isAtTop ? 'opacity-100 animate-bounce' : 'opacity-0 pointer-events-none'}
-    transition-opacity duration-400`}
-          >
-            ▼
+            <div className="relative flex items-center gap-5 mt-4">
+              {Array.from(organization.socialLinks.values()).map((link) => (
+                <a
+                  key={link.name}
+                  href={link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={link.name}
+                  className="text-slate-400 hover:text-sky-300 transition-colors"
+                >
+                  <link.icon className="w-7 h-7" />
+                </a>
+              ))}
+            </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* <Games /> */}
-        <Team />
-      </div>
-    </div>
+      <LatestNews />
+      <Team />
+    </main>
   );
 }

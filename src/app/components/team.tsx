@@ -1,306 +1,59 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import Image from 'next/image';
-import {
-  FaPlus,
-  FaGithub,
-  FaGitlab,
-  FaYoutube,
-  FaTwitch,
-  FaInstagram,
-  FaTiktok,
-  FaReddit,
-  FaFacebook,
-  FaLinkedin,
-  FaSteam,
-  FaTwitter,
-  FaPatreon,
-  FaGlobe,
-} from 'react-icons/fa';
-import { SiBluesky, SiKofi } from 'react-icons/si';
-
-type TeamMember = {
-  name: string;
-  role: string;
-  avatar: string;
-  country?: string; // Country code (ISO 3166-1 alpha-2)
-  socialLinks?: SocialLink[];
-  pronouns?: string;
-  messages: Message[];
-};
-
-type Message = {
-  message: string;
-  weight: number;
-};
-
-type SocialLink = {
-  media: SocialMedia;
-  url: string;
-};
-
-enum SocialMedia {
-  Website = 'Website',
-  GitHub = 'GitHub',
-  GitLab = 'GitLab',
-  YouTube = 'YouTube',
-  Twitch = 'Twitch',
-  Instagram = 'Instagram',
-  TikTok = 'TikTok',
-  Reddit = 'Reddit',
-  Facebook = 'Facebook',
-  LinkedIn = 'LinkedIn',
-  Steam = 'Steam',
-  Twitter = 'Twitter',
-  Bluesky = 'Bluesky',
-  Patreon = 'Patreon',
-  KoFi = 'Ko-Fi',
-}
-
-type SocialMediaIcon = {
-  [key in SocialMedia]: React.ComponentType<{ size?: number }>;
-};
-
-// Social media icon mapping
-const socialIcons: SocialMediaIcon = {
-  [SocialMedia.Website]: FaGlobe,
-  [SocialMedia.GitHub]: FaGithub,
-  [SocialMedia.GitLab]: FaGitlab,
-  [SocialMedia.YouTube]: FaYoutube,
-  [SocialMedia.Twitch]: FaTwitch,
-  [SocialMedia.Instagram]: FaInstagram,
-  [SocialMedia.TikTok]: FaTiktok,
-  [SocialMedia.Reddit]: FaReddit,
-  [SocialMedia.Facebook]: FaFacebook,
-  [SocialMedia.LinkedIn]: FaLinkedin,
-  [SocialMedia.Steam]: FaSteam,
-  [SocialMedia.Twitter]: FaTwitter,
-  [SocialMedia.Bluesky]: SiBluesky,
-  [SocialMedia.Patreon]: FaPatreon,
-  [SocialMedia.KoFi]: SiKofi,
-};
-
-/**
- * Return an emoji representation of the country code.
- * @param countryCode Country code for the emoji
- * @returns Emoji representing the provided country
- */
-const getFlagEmoji = (countryCode: string): string => {
-  const codePoints = countryCode
-    .toUpperCase()
-    .split('')
-    .map((char) => 127397 + char.charCodeAt(0));
-  return String.fromCodePoint(...codePoints);
-};
-
-const countryNames: Record<string, string> = {
-  FI: 'Finland',
-  US: 'United States',
-  GB: 'United Kingdom',
-  NL: 'Netherlands',
-  PL: 'Poland',
-};
-
-const teamMembers: TeamMember[] = [
-  {
-    name: 'kellie',
-    role: 'Founder, Lead Programmer',
-    avatar: '/kellie.jpg',
-    country: 'FI',
-    socialLinks: [],
-    messages: [
-      { message: "It feels like I'm in a dream!", weight: 1 },
-      { message: 'Beep Boop!', weight: 1 },
-      { message: '99% of gamblers quit right before they make it big!', weight: 1 },
-      { message: 'Sometimes, I dream about cheese.', weight: 1 },
-      {
-        message:
-          'Go play <a style="border-bottom: 1px solid black;" href="https://store.steampowered.com/app/1973530/Limbus_Company/" target="_blank" rel="noopener noreferrer">Limbus Company!</a> It\'s peak fiction!',
-        weight: 0.2,
-      },
-    ],
-  },
-  {
-    name: 'AWildErin',
-    role: 'Programmer, DevOps Engineer',
-    avatar: '/AWildErin.gif',
-    country: 'GB',
-    socialLinks: [],
-    messages: [],
-  },
-  {
-    name: 'Dutchy42',
-    role: 'Service Programmer',
-    avatar: '/Dutchy42.png',
-    country: 'NL',
-    socialLinks: [],
-    messages: [],
-  },
-];
-
-type BubbleMessage = {
-  memberName: string;
-  message: string;
-};
-
-/**
- * Select a message based on weight.
- * @param messages Messages with their associated weights.
- * @returns A randomly selected message.
- */
-function selectWeightedMessage(messages: { message: string; weight: number }[]): string {
-  // If there are no messages, return a default one
-  if (messages.length === 0) {
-    return 'Hello!';
-  }
-
-  const totalWeight = messages.reduce((sum, msg) => sum + msg.weight, 0);
-  let random = Math.random() * totalWeight;
-
-  for (const msg of messages) {
-    random -= msg.weight;
-    if (random <= 0) {
-      return msg.message;
-    }
-  }
-
-  // Fallback
-  return messages[0].message;
-}
+import Link from 'next/link';
+import { FaPlus, FaGlobe } from 'react-icons/fa';
+import { teamMembers, socialIcons } from '@/team';
 
 export default function Team() {
-  const [activeBubble, setActiveBubble] = useState<BubbleMessage | null>(null);
-  const [bubbleVisible, setBubbleVisible] = useState(false);
-
-  const timeoutRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
-  const hideTimeoutRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  const clearBubbleTimeouts = () => {
-    if (timeoutRef.current) {
-      clearTimeout(timeoutRef.current);
-    }
-
-    if (hideTimeoutRef.current) {
-      clearTimeout(hideTimeoutRef.current);
-    }
-  };
-  
-  // Clear timeout on component unmount
-  useEffect(() => {
-    return clearBubbleTimeouts;
-  }, []);
-
-  const handleMemberClick = (member: TeamMember) => {
-    showBubble(member);
-  };
-
-  const showBubble = (member: TeamMember) => {
-    clearBubbleTimeouts();
-
-    const selectedMessage = selectWeightedMessage(member.messages);
-    setActiveBubble({ memberName: member.name, message: selectedMessage });
-    setBubbleVisible(true);
-
-    timeoutRef.current = setTimeout(() => {
-      setBubbleVisible(false);
-
-      hideTimeoutRef.current = setTimeout(() => {
-        setActiveBubble(null);
-      }, 300);
-    }, 3000);
-  };
-
   return (
     <section
       id="team"
-      className="w-full min-h-screen flex flex-col items-center justify-center bg-gray-900 text-white px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20"
+      className="w-full min-h-screen flex flex-col items-center justify-center text-white px-4 sm:px-6 lg:px-8 py-20"
     >
       <div className="max-w-7xl w-full">
         {/* Header */}
-        <header className="mb-12 text-center pb-8">
-          <h2 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent mb-4">
-            Our Team
-          </h2>
-          <p className="text-base sm:text-lg text-gray-400">
-            We are a global team who <b>loves</b> what we do.
+        <header className="mb-14 text-center">
+          <h2 className="text-3xl md:text-4xl font-semibold tracking-tight mb-3">Our Team</h2>
+          <p className="text-slate-400">
+            We are a team who <span className="text-white">love</span> what we do.
           </p>
         </header>
 
         {/* Team Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6 sm:gap-6 lg:gap-8 max-w-6xl mx-auto">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-8 max-w-6xl mx-auto">
           {teamMembers.map((member) => (
             <div key={member.name} className="flex flex-col items-center text-center relative">
-              {/* Speech Bubble */}
-              {activeBubble?.memberName === member.name && (
-                <div
-                  className={`
-      absolute -top-14 left-1/2 -translate-x-1/2 z-10
-      transition-all duration-300 ease-out
-      ${
-        bubbleVisible
-          ? 'opacity-100 translate-y-0 scale-100 pointer-events-auto'
-          : 'opacity-0 translate-y-1 scale-95 pointer-events-none'
-      }
-    `}
-                >
-                  <div
-                    onClick={(e) => e.stopPropagation()}
-                    className="relative bg-white text-gray-800 px-3 py-2 rounded-lg shadow-lg
-                 text-xs sm:text-sm whitespace-nowrap max-w-[12rem] sm:max-w-none"
-                    dangerouslySetInnerHTML={{ __html: activeBubble.message }}
-                  />
-                  <div
-                    className="absolute top-full left-1/2 -translate-x-1/2
-                 w-0 h-0 border-l-4 border-r-4 border-t-4
-                 border-transparent border-t-white"
-                  />
-                </div>
-              )}
-
-              {/* Avatar Container */}
-              <div className="relative mb-3 sm:mb-4">
-                {/* Avatar */}
-                <div className="w-20 h-20 sm:w-24 sm:h-24 lg:w-32 lg:h-32 rounded-full bg-gray-700 overflow-hidden relative ring-3 ring-gray-800 hover:ring-blue-500 transition-all duration-400">
-                  <Image
-                    src={member.avatar}
-                    alt={member.name}
-                    fill
-                    sizes="(max-width: 640px) 80px, (max-width: 1024px) 96px, 128px"
-                    className="object-cover hover:scale-105 transition-transform duration-300"
-                    unoptimized
-                  />
-                </div>
-
-                {/* Country Flag */}
-                {member.country && (
-                  <div
-                    className="absolute -top-1 -right-1 w-7 h-7 sm:w-8 sm:h-8 lg:w-8 lg:h-8 bg-gray-900 rounded-full flex items-center justify-center shadow-lg border-2 border-gray-800 text-xs sm:text-sm lg:text-base z-10"
-                    title={countryNames[member.country.toUpperCase()] || member.country}
-                  >
-                    {getFlagEmoji(member.country)}
-                  </div>
-                )}
-              </div>
+              {/* Avatar */}
+              <button
+                type="button"
+                aria-label={`Say hi to ${member.name}`}
+                className="relative mb-4 w-24 h-24 sm:w-28 sm:h-28 lg:w-32 lg:h-32 rounded-full overflow-hidden
+                bg-white/5 ring-1 ring-white/10 hover:ring-sky-400 transition-all duration-300"
+              >
+                <Image
+                  src={member.avatar}
+                  alt={member.name}
+                  fill
+                  sizes="(max-width: 640px) 96px, (max-width: 1024px) 112px, 128px"
+                  className="object-cover hover:scale-105 transition-transform duration-300"
+                  unoptimized
+                />
+              </button>
 
               {/* Name and Pronouns */}
-              <div className="mb-1">
-                <h3 className="text-lg sm:text-xl lg:text-2xl font-semibold leading-tight">
-                  {member.name}
-                </h3>
-                {member.pronouns && (
-                  <p className="text-xs sm:text-sm text-gray-500 mt-0.5">({member.pronouns})</p>
-                )}
-              </div>
+              <h3 className="text-lg sm:text-xl font-semibold leading-tight">{member.name}</h3>
+              {member.pronouns && (
+                <p className="text-xs text-slate-500 mt-0.5">({member.pronouns})</p>
+              )}
 
               {/* Role */}
-              <p className="text-xs sm:text-sm lg:text-base text-gray-400 leading-relaxed px-1 mb-2">
-                {member.role}
-              </p>
+              <p className="mt-1 text-sm text-slate-400 px-1">{member.role}</p>
 
               {/* Social Links */}
               {member.socialLinks && member.socialLinks.length > 0 && (
-                <div className="flex justify-center flex-wrap max-w-[145px] gap-1 w-fit mx-auto">
+                <div className="mt-3 flex justify-center flex-wrap max-w-36.25 gap-1.5 w-fit mx-auto">
                   {member.socialLinks.map((link, index) => {
                     const IconComponent = socialIcons[link.media] || FaGlobe;
                     return (
@@ -309,8 +62,10 @@ export default function Team() {
                         href={link.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="p-2 rounded-full bg-gray-700 text-gray-300 hover:text-white hover:bg-gray-600 transition-all duration-200 hover:scale-110 transform"
                         title={link.media}
+                        aria-label={link.media}
+                        className="p-2 rounded-full border border-white/10 bg-white/5 text-slate-400
+                        hover:text-sky-300 hover:border-sky-400/40 transition-colors"
                       >
                         <IconComponent size={16} />
                       </a>
@@ -322,23 +77,20 @@ export default function Team() {
           ))}
 
           {/* Join Us */}
-          <div className="flex flex-col items-center text-center">
+          <Link href="/apply" className="group flex flex-col items-center text-center">
             <div
-              className="w-20 h-20 sm:w-24 sm:h-24 lg:w-32 lg:h-32 rounded-full border-2 border-dashed border-gray-600 flex items-center justify-center hover:bg-gray-800 hover:border-blue-500 transition-all duration-300 cursor-pointer mb-3 sm:mb-4 group"
-              onClick={() => (window.location.href = '/apply')}
+              className="mb-4 w-24 h-24 sm:w-28 sm:h-28 lg:w-32 lg:h-32 rounded-full border border-dashed border-white/20
+              flex items-center justify-center group-hover:border-sky-400 transition-colors duration-300"
             >
-              <FaPlus className="text-2xl sm:text-3xl lg:text-4xl text-gray-400 group-hover:text-blue-400 transition-colors duration-300" />
+              <FaPlus className="text-2xl lg:text-3xl text-slate-500 group-hover:text-sky-300 transition-colors duration-300" />
             </div>
-            <h3 className="text-lg sm:text-xl lg:text-2xl font-semibold mb-1 sm:mb-2">You?</h3>
-            <div className="space-y-0.5 sm:space-y-1">
-              <p className="text-xs sm:text-sm text-gray-500 italic leading-tight">
-                Think you would be a good fit?
-              </p>
-              <p className="text-xs sm:text-sm text-gray-500 italic leading-tight">
-                We would love to hear from you!
-              </p>
-            </div>
-          </div>
+            <h3 className="text-lg sm:text-xl font-semibold">You?</h3>
+            <p className="mt-1 text-sm text-slate-400 leading-snug">
+              Think you&apos;d be a good fit?
+              <br />
+              We&apos;d love to hear from you!
+            </p>
+          </Link>
         </div>
       </div>
     </section>

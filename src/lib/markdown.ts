@@ -3,6 +3,8 @@ import path from 'path';
 import matter from 'gray-matter';
 import { remark } from 'remark';
 import remarkRehype from 'remark-rehype';
+import rehypeSlug from 'rehype-slug';
+import rehypeAutolinkHeadings from 'rehype-autolink-headings';
 import rehypeStringify from 'rehype-stringify';
 import rehypeUnwrapImages from 'rehype-unwrap-images';
 import remarkSpoiler from './remark-spoiler';
@@ -38,8 +40,22 @@ export async function getNewsPost(id: string): Promise<NewsPost | null> {
     const processedContent = await remark()
       .use(remarkSpoiler)
       .use(remarkRehype) // Convert mdast → hast
+      .use(rehypeSlug) // Adds id="section-title" to every heading
+      .use(rehypeAutolinkHeadings, {
+        behavior: 'append',
+        properties: {
+          className: ['heading-anchor'],
+          ariaLabel: 'Copy link to this section',
+        },
+        content: {
+          type: 'element',
+          tagName: 'span',
+          properties: { ariaHidden: 'true' },
+          children: [{ type: 'text', value: '#' }],
+        },
+      })
       .use(rehypeUnwrapImages)
-      .use(rehypeStringify) // Convert hast → HTML
+      .use(rehypeStringify)
       .process(content);
 
     const contentHtml = processedContent.toString();
@@ -55,13 +71,6 @@ export async function getNewsPost(id: string): Promise<NewsPost | null> {
       featuredImage: data.featuredImage || data.featured_image || undefined,
       tags: Array.isArray(data.tags) ? data.tags : [],
     };
-
-    console.log('Created post object:', {
-      id: post.id,
-      title: post.title,
-      date: post.date,
-      featuredImage: post.featuredImage,
-    });
 
     return post;
   } catch (error) {
@@ -99,4 +108,9 @@ export async function getAllNewsPosts(): Promise<NewsPost[]> {
     console.error('Error reading news posts:', error);
     return [];
   }
+}
+
+export async function getLatestNewsPosts(limit = 3): Promise<NewsPost[]> {
+  const posts = await getAllNewsPosts(); // already sorted newest first
+  return posts.slice(0, limit);
 }
