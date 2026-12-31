@@ -9,17 +9,17 @@ export const metadata: Metadata = {
 
 export default function CodeOfConduct() {
   return (
-    <main className="min-h-screen bg-gray-900 py-16">
+    <main className="min-h-screen bg-slate-950 text-white font-(family-name:--font-geist-sans) py-16">
       <div className="relative mx-auto max-w-4xl px-6 md:px-10 pt-6 md:pt-10">
         <header className="mb-12 text-center border-b border-white/10 pb-8">
-          <h1 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent mb-4">
+          <h1 className="text-4xl md:text-5xl font-bold bg-linear-to-r from-white to-gray-300 bg-clip-text text-transparent mb-4">
             Code of Conduct
           </h1>
-          <p className="text-base sm:text-lg text-gray-400">Last Updated: April 30th, 2026</p>
+          <p className="text-base sm:text-lg text-gray-400">Last Updated: December 1st, 2026</p>
         </header>
 
         <div className="max-w-none text-gray-300">
-          <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-8 mb-8">
+          <div className="p-8 mb-8 text-center">
             <p className="text-xl leading-relaxed text-gray-200">
               A primary goal of this community is to be inclusive to the largest number of people,
               with the most varied and diverse backgrounds possible. We are committed to providing a
@@ -31,11 +31,6 @@ export default function CodeOfConduct() {
           {/* Purpose */}
           <section className="mb-12">
             <h2 className="text-3xl font-bold text-white mb-6 flex items-center">
-              <div className="w-8 h-8 bg-blue-500 rounded-lg mr-3 flex items-center justify-center shrink-0">
-                <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
-                </svg>
-              </div>
               Purpose
             </h2>
             <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-6 space-y-4">
@@ -61,11 +56,6 @@ export default function CodeOfConduct() {
           {/* Expected Behavior */}
           <section className="mb-12">
             <h2 className="text-3xl font-bold text-white mb-6 flex items-center">
-              <div className="w-8 h-8 bg-emerald-500 rounded-lg mr-3 flex items-center justify-center shrink-0">
-                <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-              </div>
               Expected Behavior
             </h2>
             <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-6">
@@ -91,11 +81,6 @@ export default function CodeOfConduct() {
           {/* Unacceptable Behavior */}
           <section className="mb-12">
             <h2 className="text-3xl font-bold text-white mb-6 flex items-center">
-              <div className="w-8 h-8 bg-red-500 rounded-lg mr-3 flex items-center justify-center shrink-0">
-                <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636" />
-                </svg>
-              </div>
               Unacceptable Behavior
             </h2>
             <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-6">
@@ -128,11 +113,6 @@ export default function CodeOfConduct() {
           {/* Consequences */}
           <section className="mb-12">
             <h2 className="text-3xl font-bold text-white mb-6 flex items-center">
-              <div className="w-8 h-8 bg-orange-500 rounded-lg mr-3 flex items-center justify-center shrink-0">
-                <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-                </svg>
-              </div>
               Consequences of Unacceptable Behavior
             </h2>
             <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-6 space-y-6">
@@ -186,11 +166,6 @@ export default function CodeOfConduct() {
           {/* Reporting */}
           <section className="mb-12">
             <h2 className="text-3xl font-bold text-white mb-6 flex items-center">
-              <div className="w-8 h-8 bg-purple-500 rounded-lg mr-3 flex items-center justify-center shrink-0">
-                <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                </svg>
-              </div>
               Reporting
             </h2>
             <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-6 space-y-4">
@@ -202,11 +177,6 @@ export default function CodeOfConduct() {
               </p>
               <div className="grid gap-3">
                 <div className="flex items-center gap-4">
-                  <div className="w-8 h-8 bg-blue-500 rounded-lg flex items-center justify-center shrink-0">
-                    <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                    </svg>
-                  </div>
                   <div>
                     <span className="font-semibold text-white">Email: </span>
                     <a
@@ -218,11 +188,6 @@ export default function CodeOfConduct() {
                   </div>
                 </div>
                 <div className="flex items-center gap-4">
-                  <div className="w-8 h-8 bg-indigo-500 rounded-lg flex items-center justify-center shrink-0">
-                    <svg className="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z" />
-                    </svg>
-                  </div>
                   <div>
                     <span className="font-semibold text-white">Discord: </span>
                     <a
@@ -250,11 +215,6 @@ export default function CodeOfConduct() {
           {/* Appeals */}
           <section className="mb-12">
             <h2 className="text-3xl font-bold text-white mb-6 flex items-center">
-              <div className="w-8 h-8 bg-cyan-500 rounded-lg mr-3 flex items-center justify-center shrink-0">
-                <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3" />
-                </svg>
-              </div>
               Appeals
             </h2>
             <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-6 space-y-4">
@@ -276,11 +236,6 @@ export default function CodeOfConduct() {
           {/* Scope */}
           <section className="mb-12">
             <h2 className="text-3xl font-bold text-white mb-6 flex items-center">
-              <div className="w-8 h-8 bg-pink-500 rounded-lg mr-3 flex items-center justify-center shrink-0">
-                <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-              </div>
               Scope
             </h2>
             <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-6 space-y-4">
@@ -295,7 +250,7 @@ export default function CodeOfConduct() {
                   'One-on-one communications pertaining to community business',
                 ].map((item, i) => (
                   <div key={i} className="flex items-start">
-                    <span className="text-pink-400 mr-3 mt-0.5">•</span>
+                    <span className="text-white mr-3 mt-0.5">•</span>
                     <span>{item}</span>
                   </div>
                 ))}
@@ -311,11 +266,6 @@ export default function CodeOfConduct() {
           {/* Review */}
           <section className="mb-12">
             <h2 className="text-3xl font-bold text-white mb-6 flex items-center">
-              <div className="w-8 h-8 bg-amber-500 rounded-lg mr-3 flex items-center justify-center shrink-0">
-                <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-                </svg>
-              </div>
               Annual Review
             </h2>
             <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-6 space-y-4">
@@ -334,16 +284,19 @@ export default function CodeOfConduct() {
             </div>
           </section>
 
-          {/* License */}
-          <div className="border-t border-white/10 pt-8">
-            <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-6">
-              <p className="text-sm text-gray-400 text-center">
+          {/* Credits */}
+          <section className="mb-12">
+            <h2 className="text-3xl font-bold text-white mb-6 flex items-center">
+              Credits
+            </h2>
+            <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-6 space-y-4">
+              <p>
                 The Citizen Code of Conduct is distributed by Stumptown Syndicate under a Creative
                 Commons Attribution-ShareAlike license. Portions of text derived from the Django
-                Code of Conduct and the Geek Feminism Anti-Harassment Policy.
+                Code of Conduct and the Geek Feminism Anti-Harassment Policy. Updates and edits for the Wacky Wizards community by kelliedev.
               </p>
             </div>
-          </div>
+          </section>
         </div>
       </div>
     </main>

@@ -1,8 +1,7 @@
 import React from 'react';
 import { FaDiscord, FaGithub } from 'react-icons/fa';
 import { FaBluesky } from 'react-icons/fa6';
-
-export const GTag = 'G-MH5E7L88G5';
+import { SiKofi } from 'react-icons/si';
 
 export interface Organization {
   name: string;
@@ -17,6 +16,9 @@ export interface SocialLink {
   icon: React.ComponentType<{ className?: string }>;
   url: string;
 }
+
+/** Google analytics tag */
+export const GTag = 'G-MH5E7L88G5';
 
 export const organization: Organization = {
   name: 'Wacky Wizards',
@@ -48,6 +50,15 @@ export const organization: Organization = {
         name: 'GitHub',
         icon: FaGithub,
         url: 'https://github.com/wackywizards',
+      },
+    ],
+    [
+      'ko-fi',
+      {
+        key: 'ko-fi',
+        name: 'Ko-fi',
+        icon: SiKofi,
+        url: 'https://ko-fi.com/kelliedev',
       },
     ],
   ]),

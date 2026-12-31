@@ -24,7 +24,7 @@ export function ArticleFooter({ title }: { title: string }) {
   }
 
   return (
-    <footer className="mt-12 pt-8 border-t border-gray-200 flex gap-4">
+    <footer className="mt-12 pt-8 border-t border-white/10 flex gap-4">
       <Link
         href="/news"
         className="inline-flex items-center font-semibold px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition"

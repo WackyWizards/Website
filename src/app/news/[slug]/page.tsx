@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { getAllNewsPosts, getNewsPost } from '@/lib/markdown';
 import { ArticleFooter } from '@/app/components/articlefooter';
 import { SpoilerScript } from '@/app/components/spoilerscript';
+import { HeadingLinks } from '@/app/components/headinglinks';
 import type { Metadata } from 'next';
 
 // Generate static params for all news articles at build time
@@ -91,48 +92,54 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   }
 
   return (
-    <main className="mx-auto min-h-screen bg-gray-900 py-16">
+    <main className="mx-auto min-h-screen bg-slate-950 text-white py-16">
       <SpoilerScript />
+      <HeadingLinks />
 
-      <article className="mx-auto max-w-4xl px-6 md:px-10 pt-6 md:pt-10">
-        <header className="mb-10 border-b border-gray-800 pb-6">
-          <h1 className="text-4xl font-bold leading-tight text-white">{post.title}</h1>
+      <article className="mx-auto max-w-3xl px-6 md:px-10 pt-6 md:pt-10">
+        <header className="mb-12 border-b border-white/10 pb-8">
+          <div className="flex flex-wrap justify-between content-center items-center gap-3 text-sm text-slate-400">
+            <h1 className="text-4xl md:text-5xl font-semibold leading-tight tracking-tight text-white">
+              {post.title}
+            </h1>
 
-          <div className="mt-4 flex flex-wrap items-center gap-4 text-sm text-gray-400">
-            <div className="flex items-center gap-2">
-              {post.authorAvatar && (
-                <Image
-                  src={post.authorAvatar}
-                  alt={post.author}
-                  width={32}
-                  height={32}
-                  className="h-8 w-8 rounded-full"
-                />
-              )}
-              <span className="font-medium text-gray-300">{post.author}</span>
-            </div>
-
-            <span aria-hidden="true">•</span>
-
-            <time dateTime={post.date}>
-              {new Date(post.date).toLocaleDateString('en-UK', {
+            <time dateTime={post.date} className="uppercase tracking-wider text-xs">
+              {new Date(post.date).toLocaleDateString('en-GB', {
                 year: 'numeric',
                 month: 'long',
                 day: 'numeric',
               })}
             </time>
           </div>
+
+          <div className="mt-6 flex flex-wrap items-center gap-3 text-sm text-slate-400">
+            <div className="flex items-center gap-2">
+              Written by{' '}
+              {post.authorAvatar && (
+                <Image
+                  src={post.authorAvatar}
+                  alt={post.author}
+                  width={32}
+                  height={32}
+                  className="h-8 w-8 rounded-full ring-1 ring-white/10"
+                />
+              )}
+              <span className="text-slate-300">{post.author}</span>
+            </div>
+          </div>
         </header>
 
         <div
           className="
-          prose prose-lg max-w-none
-          prose-invert
-          prose-headings:text-white
-          prose-p:text-gray-300
-          prose-p:leading-relaxed
-          prose-a:text-blue-400 hover:prose-a:text-blue-500
+          prose prose-lg prose-invert max-w-none text-justify
+          prose-headings:font-semibold prose-headings:tracking-tight prose-headings:text-white
+          prose-p:leading-relaxed prose-p:text-slate-300
+          prose-a:text-sky-300 prose-a:no-underline hover:prose-a:underline
           prose-strong:text-white
+          prose-blockquote:border-l-sky-400 prose-blockquote:text-slate-400
+          prose-code:text-sky-200
+          prose-hr:border-white/10
+          prose-img:rounded-xl
         "
           dangerouslySetInnerHTML={{ __html: post.content }}
         />

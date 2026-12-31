@@ -31,12 +31,33 @@ export default function Header() {
     redirect(url);
   }
 
+  const navigationItems = [
+    {
+      label: 'Home',
+      icon: FaHome,
+      action: 'scroll',
+      target: 'home',
+    },
+    {
+      label: 'Team',
+      icon: LuUsers,
+      action: 'scroll',
+      target: 'team',
+    },
+    {
+      label: 'News',
+      icon: FaNewspaper,
+      action: 'redirect',
+      target: 'news',
+    },
+  ];
+
   return (
     <nav className="fixed bg-slate-950 text-white font-(family-name:--font-geist-sans) p-4 top-0 z-50 border-b border-white/10 w-full">
       <div className="flex items-center w-full">
         <button
           onClick={() => scrollToSection('home')}
-          className="text-xl font-bold cursor-pointer flex-grow text-left"
+          className="text-xl font-bold cursor-pointer grow text-left"
         >
           {organization.name}
         </button>
@@ -48,29 +69,30 @@ export default function Header() {
         </div>
 
         {isOpen && (
-          <div className="absolute w-70 top-18 right-2 bg-gray-800 p-4 rounded shadow-lg z-20">
+          <div className="absolute w-70 top-18 right-2 bg-slate-800 p-4 rounded-lg shadow-lg z-20">
             <div className="flex w-full flex-col items-start space-y-4">
-              <div
-                onClick={() => scrollToSection('home')}
-                className="flex p-1 w-full hover:text-gray-400 cursor-pointer"
-              >
-                <p className="w-full">Home</p>
-                <FaHome className="text-gray-400" size={24} />
-              </div>
-              <div
-                onClick={() => scrollToSection('team')}
-                className="flex p-1 w-full hover:border-left hover:text-gray-400 cursor-pointer"
-              >
-                <p className="w-full">Team</p>
-                <LuUsers className="text-gray-400" size={24} />
-              </div>
-              <div
-                onClick={() => redirectTo('/news')}
-                className="flex p-1 w-full hover:border-left hover:text-gray-400 cursor-pointer"
-              >
-                <p className="w-full">News</p>
-                <FaNewspaper className="text-gray-400" size={24} />
-              </div>
+              {navigationItems.map((item) => {
+                const Icon = item.icon;
+
+                return (
+                  <div
+                    key={item.label}
+                    onClick={() => {
+                      if (item.action === 'scroll') {
+                        scrollToSection(item.target);
+                      } else if (item.action === 'redirect') {
+                        redirectTo(item.target);
+                      } else {
+                        console.warn('Header navigation item action is undefined!');
+                      }
+                    }}
+                    className="flex p-1 w-full hover:text-gray-400 cursor-pointer"
+                  >
+                    <p className="w-full">{item.label}</p>
+                    <Icon size={24} />
+                  </div>
+                );
+              })}
             </div>
           </div>
         )}
