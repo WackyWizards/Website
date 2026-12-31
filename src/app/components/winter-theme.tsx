@@ -145,14 +145,6 @@ export function WinterTheme() {
 
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-      {/* icy glow behind the headline */}
-      <div
-        className="absolute left-1/2 top-1/2 h-112 w-176 max-w-full -translate-x-1/2 -translate-y-1/2"
-        style={{
-          background:
-            'radial-gradient(closest-side, rgba(125,211,252,0.22), rgba(125,211,252,0) 100%)',
-        }}
-      />
     </div>
   );
 }
